@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMISKI Inventory Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#f6f1d3,#cde8b6);
+}
+
+.container{
+    width:950px;
+    background:#fffdf6;
+    border-radius:24px;
+    box-shadow:0 25px 60px rgba(0,0,0,.12);
+    overflow:hidden;
+    border:2px solid #e8f3d6;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 22px;
+    font-weight:800;
+    color:#3f6b3a;
+    background:linear-gradient(90deg,#f7e7a9,#cde8b6);
+}
+
+.dashboard{
+    display:flex;
+    gap:15px;
+    margin:20px;
+}
+
+.card{
+    flex:1;
+    background:#f7fbe9;
+    border-radius:20px;
+    padding:16px;
+    border:1px solid #e3efcf;
+}
+
+.card h3{
+    font-size:13px;
+    color:#5a7a4f;
+}
+
+.card h1{
+    margin-top:8px;
+    font-size:26px;
+    color:#2f4f2f;
+}
+
+.input-area{
+    margin:0 20px 15px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.row{
+    display:flex;
+    gap:10px;
+}
+
+.field{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.field label{
+    font-size:12px;
+    margin-bottom:5px;
+    color:#5a7a4f;
+    font-weight:700;
+}
+
+input{
+    padding:12px 14px;
+    border-radius:16px;
+    border:1px solid #e6e6d8;
+    background:#fffdf6;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#9ecb7a;
+    box-shadow:0 0 0 3px rgba(158,203,122,.25);
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+}
+
+button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.add{background:#f7e7a9;}
+.remove{background:#bfe3a2;}
+
+.message{
+    margin:0 20px 15px;
+    padding:14px;
+    background:#f7fbe9;
+    border-left:6px solid #cde8b6;
+    border-radius:18px;
+    font-weight:600;
+    color:#3f6b3a;
+}
+
+.table-wrap{
+    margin:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+th{
+    background:linear-gradient(90deg,#cde8b6,#f7e7a9);
+    color:#3f6b3a;
+    padding:12px;
+}
+
+td{
+    text-align:center;
+    padding:12px;
+    background:#fffdf6;
+    border-bottom:1px solid #f0f0e6;
+}
+
+tbody tr:hover td{
+    background:#f7fbe9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <div>SMISKI</div>
+    <div>INVENTORY MANAGEMENT SYSTEM</div>
+</div>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>TOTAL PRODUCTS</h3>
+        <h1 id="totalProducts">0</h1>
+    </div>
+
+    <div class="card">
+        <h3>TOTAL QUANTITY</h3>
+        <h1 id="totalStock">0</h1>
+    </div>
+
+</div>
+
+<div class="input-area">
+
+    <div class="row">
+        <div class="field">
+            <label>Product Name</label>
+            <input id="name" placeholder="Enter Product Name">
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            <label>Price</label>
+            <input id="price" type="number" placeholder="0.00">
+        </div>
+
+        <div class="field">
+            <label>Quantity</label>
+            <input id="qty" type="number" placeholder="0">
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button class="add" id="addBtn">Add</button>
+        <button class="remove" id="removeBtn">Remove</button>
+    </div>
+
+</div>
+
+<div class="message" id="message">Inventory System Ready</div>
+
+<div class="table-wrap">
+<table>
+
+<thead>
+<tr>
+    <th colspan="6" style="
+        background:linear-gradient(90deg,#cde8b6,#f7e7a9);
+        color:#3f6b3a;
+        font-size:16px;
+        padding:14px;
+        text-align:center;
+        font-weight:800;
+        letter-spacing:0.5px;
+        border-bottom:2px solid #e3efcf;
+    ">
+        INVENTORY SUMMARY
+    </th>
+</tr>
+
+<tr>
+    <th>No.</th>
+    <th>Date & Time</th>
+    <th>Action</th>
+    <th>Product Name</th>
+    <th>Price</th>
+    <th>Quantity</th>
+</tr>
+</thead>
+
+<tbody id="log"></tbody>
+
+</table>
+</div>
+
+</div>
+
+<script>
+
+let products = [];
+let logs = [];
+
+let scriptURL = "https://script.google.com/macros/s/AKfycbzuAFzqvxjE04vKEtYxoqGhfvB4MJJHfx1dpLK395_5Ulua23wIQWsmUne2nZ0yIBHk/exec";
+
+let show = function(msg){
+    document.getElementById("message").innerText = msg;
+};
+
+let updateDashboard = function(){
+    document.getElementById("totalProducts").innerText = products.length;
+
+    let totalStock = products.reduce(function(sum, p){
+        return sum + p.qty;
+    }, 0);
+
+    document.getElementById("totalStock").innerText = totalStock;
+};
+
+let clearInput = function(){
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("qty").value = "";
+};
+
+let addLog = function(type, product, qty, price){
+
+    fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify({
+            type,
+            product,
+            qty,
+            price
+        })
+    });
+
+    logs.push({
+        date: new Date().toLocaleString(),
+        type,
+        product,
+        qty,
+        price
+    });
+
+    renderLog();
+};
+
+let renderLog = function(){
+
+    let tbody = document.getElementById("log");
+    tbody.innerHTML = "";
+
+    logs.forEach(function(l, i){
+        tbody.innerHTML += `
+        <tr>
+            <td>${i+1}</td>
+            <td>${l.date}</td>
+            <td>${l.type}</td>
+            <td>${l.product}</td>
+            <td>₱ ${parseFloat(l.price).toFixed(2)}</td>
+            <td>${l.qty}</td>
+        </tr>`;
+    });
+};
+
+document.getElementById("addBtn").addEventListener("click", function(){
+
+    let name = document.getElementById("name").value;
+    let price = parseFloat(document.getElementById("price").value);
+    let qty = parseInt(document.getElementById("qty").value);
+
+    if(!name || isNaN(price) || isNaN(qty)){
+        show("Invalid Input.");
+        return;
+    }
+
+    let item = products.find(function(p){
+        return p.name === name;
+    });
+
+    if(item){
+        item.qty += qty;
+        item.price = price;
+    } else {
+        products.push({name, price, qty});
+    }
+
+    show(`Added ${qty} ${name}(s)`);
+    addLog("Add Quantity", name, qty, price);
+
+    updateDashboard();
+    clearInput();
+});
+
+document.getElementById("removeBtn").addEventListener("click", function(){
+
+    let name = document.getElementById("name").value;
+    let qty = parseInt(document.getElementById("qty").value);
+
+    if(!name || isNaN(qty)){
+        show("Invalid Input.");
+        return;
+    }
+
+    let item = products.find(function(p){
+        return p.name === name;
+    });
+
+    if(!item){
+        show("Product Not Found.");
+        return;
+    }
+
+    if(item.qty < qty){
+        show("Not Enough Stock.");
+        return;
+    }
+
+    item.qty -= qty;
+
+    show(`Removed ${qty} ${name}(s)`);
+
+    addLog("Remove Quantity", name, qty, item.price);
+
+    updateDashboard();
+    clearInput();
+});
+
+</script>
+
+</body>
+</html>
